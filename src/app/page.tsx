@@ -1,11 +1,15 @@
-import { DEFAULT_SERVICES, DEFAULT_SITE_CONTENT } from "@/lib/defaults";
+import { getSiteContent, listServices } from "@/db/repository";
 import { AutoServiceSite } from "@/components/AutoServiceSite";
 
-export default function HomePage() {
+export const dynamic = "force-dynamic";
+
+export default async function HomePage() {
+  const [content, services] = await Promise.all([
+    getSiteContent(),
+    listServices(),
+  ]);
+
   return (
-    <AutoServiceSite
-      initialContent={DEFAULT_SITE_CONTENT}
-      initialServices={DEFAULT_SERVICES}
-    />
+    <AutoServiceSite initialContent={content} initialServices={services} />
   );
 }

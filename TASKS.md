@@ -27,14 +27,14 @@
 - [x] Проверить линтер, типы и сборку -> обновить `TASKS.md` -> коммит и push в GitHub
 
 ## Этап 4. База данных Neon (через CLI), API и AI-агент (Gemini 3.1 Flash Lite / Groq)
-- [ ] Настроить проект и БД в Neon через Neon CLI (`neonctl`), получить `DATABASE_URL`
-- [ ] Создать Drizzle-схему (`src/db/schema.ts`), подключение (`src/db/index.ts`) и seed-скрипт (`src/db/seed.ts`) с начальными услугами в сумах и Q&A
-- [ ] Выполнить push схемы и seed в Neon
-- [ ] Реализовать AI-модуль (`src/lib/ai.ts`) с поддержкой Gemini 3.1 Flash Lite и Groq
-- [ ] Реализовать API-роуты: `/api/content`, `/api/services`, `/api/qa`, `/api/chat`, `/api/chat/[id]`, `/api/feedback`, `/api/admin/*`
-- [ ] Реализовать логику: поиск в Q&A админки -> если нет, запрос к AI -> автосохранение вопроса и ответа в Neon
-- [ ] Подключить фронтенд, виджет AI-ассистента и админ-панель к реальным API и Neon DB
-- [ ] Проверить линтер, типы и сборку -> обновить `TASKS.md` -> коммит и push в GitHub
+- [x] Настроить проект и БД в Neon через Neon CLI (`neonctl`), получить `DATABASE_URL`
+- [x] Создать Drizzle-схему (`src/db/schema.ts`), подключение (`src/db/index.ts`) и seed-скрипт (`src/db/seed.ts`) с начальными услугами в сумах и Q&A
+- [x] Выполнить push схемы и seed в Neon
+- [x] Реализовать AI-модуль (`src/lib/ai.ts`) с поддержкой Gemini 3.1 Flash Lite и Groq
+- [x] Реализовать API-роуты: `/api/content`, `/api/services`, `/api/qa`, `/api/chat`, `/api/chat/[id]`, `/api/feedback`, `/api/admin/*`
+- [x] Реализовать логику: поиск в Q&A админки -> если нет, запрос к AI -> автосохранение вопроса и ответа в Neon
+- [x] Подключить фронтенд, виджет AI-ассистента и админ-панель к реальным API и Neon DB
+- [x] Проверить линтер, типы и сборку -> обновить `TASKS.md` -> коммит и push в GitHub
 
 ## Этап 5. Telegram Mini App и интеграция с ботом
 - [ ] Создать страницу Telegram Mini App (`/tg`) с подключением Telegram WebApp SDK, адаптацией под мобильный экран, прайсом в сумах, AI-чатом и записью
