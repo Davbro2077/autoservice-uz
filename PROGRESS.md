@@ -4,13 +4,8 @@
 
 ## Текущий статус
 - **Проект:** `d:\Learn\Новая папка\autoservice-uz` (Автосервис «APEX GARAGE», Ташкент)
-- **Этап:** Этап 1 — Инициализация проекта, локальные скиллы и документация
-- **Скиллы подключены локально:**
-  - `.agents/skills/unslop/SKILL.md`
-  - `.agents/skills/frontend-design-skill/SKILL.md`
-- **Документация создана:** `PRD.md`, `SPEC.md`, `TASKS.md`
-- **Стек:** Next.js App Router, TypeScript, Tailwind CSS v4, Motion (`motion/react`), Lucide Icons, Drizzle ORM + Neon PostgreSQL, Gemini 3.1 Flash Lite / Groq, Telegram Mini App, Playwright.
-- **Важные договорённости:**
-  - Все цены в узбекских сумах (`сум`), номера в формате `+998 XX XXX XX XX`.
-  - В Windows использовать `npm.cmd` / `npx.cmd` (PowerShell блокирует `npm.ps1`).
-  - После каждого крупного этапа: проверки (`lint`, `tsc`, `build`), обновление `TASKS.md`, `git commit` и `git push`.
+- **GitHub:** https://github.com/Davbro2077/autoservice-uz (ветка `main`)
+- **Завершённые этапы:**
+  1. Инициализация Next.js 15 + TypeScript + Tailwind v4 + Motion + Drizzle + Playwright, локальные скиллы (`unslop`, `frontend-design-skill`), `PRD.md`, `SPEC.md`, `TASKS.md`, пуш в GitHub.
+  2. Визуальная часть сайта (`Header`, `HeroSection`, `ServicesSection`, `CalculatorSection`, `ProcessAndReviews`, `FeedbackSection`, `Footer`, `AutoServiceSite`) — цены в `сум`, маска `+998 XX XXX XX XX`, анимации Motion, пройдены `lint`, `typecheck`, `build`.
+- **Следующий этап:** Этап 3 — Зафиксированный виджет AI-ассистента (снизу справа) с редактированием/удалением сообщений + Админ-панель (`/admin`), затем Этап 4 — Neon DB через CLI + API + AI (Gemini 3.1 Flash Lite / Groq).
