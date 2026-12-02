@@ -5,11 +5,11 @@
 ## Текущий статус
 - **Проект:** `d:\Learn\Новая папка\autoservice-uz` (Автосервис «APEX GARAGE», Ташкент)
 - **GitHub:** https://github.com/Davbro2077/autoservice-uz (ветка `main`)
-- **Neon PostgreSQL (через Neon CLI):** проект `summer-bread-05159983`, ветка `main` (`br-wandering-frog-bd563mrt`), схема и seed успешно применены, `DATABASE_URL` записан в `.env.local` (не коммитится в Git).
+- **Neon PostgreSQL (через Neon CLI):** проект `summer-bread-05159983`, схема и seed применены.
 - **Завершённые этапы:**
-  1. Инициализация Next.js 15 + TypeScript + Tailwind v4 + Motion + Drizzle + Playwright, локальные скиллы (`unslop`, `frontend-design-skill`), `PRD.md`, `SPEC.md`, `TASKS.md`, пуш в GitHub.
-  2. Визуальная часть сайта с анимациями Motion, ценами в `сум`, маской `+998 XX XXX XX XX`, пуш в GitHub.
-  3. Зафиксированный виджет AI-ассистента (`AiAssistantWidget`) с редактированием/удалением сообщений + Админ-панель (`/admin`), пуш в GitHub.
-  4. Neon PostgreSQL через CLI + Drizzle ORM + API (`/api/content`, `/api/services`, `/api/qa`, `/api/chat`, `/api/chat/[id]`, `/api/feedback`, `/api/admin/*`) + AI-агент (Gemini 3.1 Flash Lite / Groq) + отправка заявок в Telegram-бот.
-- **Текущий этап:** Этап 5 — Telegram Mini App (`/tg`) + webhook (`/api/telegram/webhook`) + инструкция по `@BotFather`.
-- **Остаётся:** Этап 6 — E2E-тесты Playwright, финальные проверки ESLint / TS / build и финальный пуш в GitHub.
+  1. Инициализация + локальные скиллы (`unslop`, `frontend-design-skill`) + `PRD.md` / `SPEC.md` / `TASKS.md`.
+  2. Визуальная часть сайта с анимациями Motion, ценами в `сум`, маской `+998 XX XXX XX XX`.
+  3. Зафиксированный AI-ассистент снизу справа (с редактированием/удалением сообщений) + админ-панель (`/admin`).
+  4. Neon PostgreSQL через CLI + Drizzle ORM + API + AI-агент (Gemini 3.1 Flash Lite / Groq).
+  5. Telegram Mini App (`/tg`), webhook бота (`/api/telegram/webhook`), отправка заявок в Telegram-бот и инструкция `TELEGRAM_SETUP.md`.
+- **Текущий этап:** Этап 6 — E2E-тесты Playwright, финальные линтеры, сборка и финальный пуш в GitHub.
