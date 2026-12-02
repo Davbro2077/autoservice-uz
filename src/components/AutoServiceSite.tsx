@@ -9,6 +9,7 @@ import { CAR_TIERS, CalculatorSection } from "./CalculatorSection";
 import { ProcessAndReviews } from "./ProcessAndReviews";
 import { FeedbackSection } from "./FeedbackSection";
 import { Footer } from "./Footer";
+import { AiAssistantWidget } from "./AiAssistantWidget";
 
 interface AutoServiceSiteProps {
   initialContent: SiteContentMap;
@@ -81,6 +82,7 @@ export function AutoServiceSite({
         />
       </main>
       <Footer content={initialContent} />
+      <AiAssistantWidget />
     </div>
   );
 }
