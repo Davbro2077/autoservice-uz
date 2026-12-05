@@ -1,6 +1,25 @@
 "use client";
 
+import Image from "next/image";
 import { Star } from "lucide-react";
+
+const WORKSHOP_GALLERY = [
+  {
+    src: "/images/hero-garage.jpg",
+    alt: "Седан и кроссовер на подъёмниках в основном цехе автосервиса",
+    caption: "4 подъёмника и отдельный пост планового ТО",
+  },
+  {
+    src: "/images/diagnostics-bay.jpg",
+    alt: "Мастер проводит компьютерную диагностику двигателя через OBD-II",
+    caption: "Дилерская диагностика OBD-II двигателя, АКПП и ABS",
+  },
+  {
+    src: "/images/workshop-bay.jpg",
+    alt: "Гибридный кроссовер на стенде 3D развал-схождения",
+    caption: "3D-стенд развал-схождения и обслуживание гибридов BYD",
+  },
+];
 
 const PROCESS_STEPS = [
   {
@@ -58,10 +77,33 @@ export function ProcessAndReviews() {
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <h2 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">
-            Как проходит ремонт
+            Наш цех и этапы ремонта
           </h2>
 
-          <ol className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {/* Галерея реальных постов и автомобилей */}
+          <div className="mt-8 grid gap-5 md:grid-cols-3">
+            {WORKSHOP_GALLERY.map((photo) => (
+              <figure
+                key={photo.src}
+                className="overflow-hidden rounded-2xl border border-[#0D1B2A]/10 bg-white"
+              >
+                <div className="relative aspect-[16/10] w-full overflow-hidden">
+                  <Image
+                    src={photo.src}
+                    alt={photo.alt}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                    className="object-cover"
+                  />
+                </div>
+                <figcaption className="px-4 py-3 text-xs font-medium text-[#283B50]">
+                  {photo.caption}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+
+          <ol className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {PROCESS_STEPS.map((item) => (
               <li
                 key={item.step}

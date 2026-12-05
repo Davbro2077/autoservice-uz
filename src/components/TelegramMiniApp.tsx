@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState, type FormEvent } from "react";
+import Image from "next/image";
 import Script from "next/script";
 import Link from "next/link";
 import { motion } from "motion/react";
@@ -288,6 +289,25 @@ export function TelegramMiniApp({ content, services }: TelegramMiniAppProps) {
         {/* Вкладка 1: Прайс UZS */}
         {tab === "services" && (
           <div className="space-y-3" data-testid="tg-services-tab">
+            <div className="relative h-36 w-full overflow-hidden rounded-2xl border border-white/10">
+              <Image
+                src="/images/hero-garage.jpg"
+                alt="Автомобили на обслуживании в автосервисе"
+                fill
+                sizes="448px"
+                className="object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0F2537] via-[#0F2537]/25 to-transparent" />
+              <div className="absolute right-3 bottom-3 left-3 text-xs text-white">
+                <div className="font-display text-sm font-bold">
+                  {content.brand_name} · {content.city}
+                </div>
+                <div className="text-[11px] text-[#DCE7F3]">
+                  ТО, диагностика и ремонт с ценами в сумах
+                </div>
+              </div>
+            </div>
+
             <div className="rounded-xl border border-white/10 bg-[#17344D] p-3.5 text-xs text-[#C5CAD0]">
               <div className="flex items-center gap-2 text-white">
                 <MapPin className="h-3.5 w-3.5 text-[#1D5BFF]" />

@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo } from "react";
+import Image from "next/image";
 import { motion } from "motion/react";
 import { Calculator, Car, Clock, CheckCircle2 } from "lucide-react";
 import type { ServiceItem } from "@/lib/types";
@@ -72,9 +73,20 @@ export function CalculatorSection({
   return (
     <section
       id="calculator"
-      className="border-b border-white/10 bg-[#0F2537] py-16 text-[#F3F7FB] sm:py-20"
+      className="relative overflow-hidden border-b border-white/10 bg-[#0F2537] py-16 text-[#F3F7FB] sm:py-20"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="pointer-events-none absolute inset-0">
+        <Image
+          src="/images/diagnostics-bay.jpg"
+          alt=""
+          fill
+          sizes="100vw"
+          className="object-cover opacity-[0.14]"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#0F2537]/85 via-[#0F2537]/90 to-[#0F2537]" />
+      </div>
+
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <h2 className="font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
