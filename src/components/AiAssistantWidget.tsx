@@ -41,6 +41,7 @@ export function AiAssistantWidget({
   compact = false,
 }: AiAssistantWidgetProps) {
   const [isOpen, setIsOpen] = useState(defaultOpen);
+  const [showHint, setShowHint] = useState(!defaultOpen);
   const [sessionId, setSessionId] = useState<string>("");
   const [messages, setMessages] = useState<ChatMessageItem[]>([]);
   const [input, setInput] = useState("");
@@ -51,6 +52,17 @@ export function AiAssistantWidget({
   const [editDraft, setEditDraft] = useState("");
 
   const listEndRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const handleOpenEvent = () => {
+      setIsOpen(true);
+      setShowHint(false);
+    };
+    window.addEventListener("apex:open-ai-chat", handleOpenEvent);
+    return () => {
+      window.removeEventListener("apex:open-ai-chat", handleOpenEvent);
+    };
+  }, []);
 
   useEffect(() => {
     const sid = getOrCreateSessionId();
@@ -179,11 +191,13 @@ export function AiAssistantWidget({
 
   return (
     <div
-      className={
-        compact
-          ? "fixed right-3 bottom-3 z-50"
-          : "fixed right-5 bottom-5 z-50"
-      }
+      style={{
+        position: "fixed",
+        right: compact ? 16 : 24,
+        bottom: compact ? 16 : 24,
+        zIndex: 9999,
+      }}
+      className="flex flex-col items-end"
     >
       <AnimatePresence>
         {isOpen && (
@@ -407,15 +421,37 @@ export function AiAssistantWidget({
         )}
       </AnimatePresence>
 
+      {/* Мини-подсказка над кнопкой, когда чат свернут */}
+      {!isOpen && showHint && !compact && (
+        <motion.div
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="mb-2.5 flex items-center gap-2 rounded-xl border border-white/15 bg-[#16191D]/95 px-3.5 py-2 text-xs text-[#F5F5F2] shadow-xl backdrop-blur-md"
+        >
+          <span>Спросите цены в сумах у AI-мастера</span>
+          <button
+            type="button"
+            onClick={() => setShowHint(false)}
+            aria-label="Скрыть подсказку"
+            className="text-[#8E959E] hover:text-white"
+          >
+            <X className="h-3.5 w-3.5" />
+          </button>
+        </motion.div>
+      )}
+
       {/* Кнопка запуска чата снизу справа */}
       <motion.button
         type="button"
         whileHover={{ scale: 1.04 }}
         whileTap={{ scale: 0.96 }}
-        onClick={() => setIsOpen((prev) => !prev)}
+        onClick={() => {
+          setIsOpen((prev) => !prev);
+          setShowHint(false);
+        }}
         data-testid="ai-assistant-toggle"
         aria-label="Открыть AI-ассистента"
-        className="ml-auto flex items-center gap-2.5 rounded-full border border-[#E85D04]/40 bg-[#E85D04] px-4 py-3 text-sm font-semibold text-white shadow-xl shadow-black/40 transition-colors hover:bg-[#F46B15]"
+        className="ml-auto flex items-center gap-2.5 rounded-full border-2 border-white/25 bg-[#E85D04] px-5 py-3.5 text-sm font-bold text-white shadow-[0_12px_36px_rgba(232,93,4,0.45)] transition-colors hover:bg-[#F46B15]"
       >
         {isOpen ? (
           <>

@@ -10,6 +10,7 @@ import {
   X,
   ShieldCheck,
   Send,
+  Bot,
 } from "lucide-react";
 import type { SiteContentMap } from "@/lib/types";
 
@@ -80,6 +81,17 @@ export function Header({ content }: HeaderProps) {
         </nav>
 
         <div className="hidden items-center gap-3 md:flex">
+          <button
+            type="button"
+            onClick={() =>
+              window.dispatchEvent(new CustomEvent("apex:open-ai-chat"))
+            }
+            className="flex items-center gap-1.5 rounded-lg bg-[#E85D04] px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#F46B15]"
+          >
+            <Bot className="h-3.5 w-3.5" />
+            <span>AI-чат</span>
+          </button>
+
           <a
             href={cleanPhoneHref}
             className="flex items-center gap-2 rounded-lg border border-white/10 bg-[#16191D] px-3 py-2 font-mono text-xs font-medium text-white tabular-nums transition-colors hover:border-[#E85D04]/60"
