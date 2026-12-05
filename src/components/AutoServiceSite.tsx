@@ -51,7 +51,7 @@ export function AutoServiceSite({
   };
 
   return (
-    <div className="min-h-screen bg-[#0E1012] text-[#F5F5F2]">
+    <div className="min-h-screen bg-[#F2F5F8] text-[#0D1B2A]">
       <Header content={initialContent} />
       <main>
         <HeroSection

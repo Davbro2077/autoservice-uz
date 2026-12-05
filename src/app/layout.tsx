@@ -4,7 +4,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "APEX GARAGE — Автосервис в Ташкенте | Диагностика, ТО и ремонт",
   description:
-    "Профессиональный автосервис в Ташкенте. Честный прайс в сумах, компьютерная диагностика OBD-II, ремонт ходовой, двигателя и КПП, AI-ассистент 24/7.",
+    "Автосервис в Ташкенте. Прайс в узбекских сумах, компьютерная диагностика OBD-II, ремонт ходовой, двигателя и КПП, AI-ассистент.",
 };
 
 export default function RootLayout({
@@ -27,7 +27,7 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="min-h-screen bg-[#0E1012] text-[#F5F5F2] antialiased selection:bg-[#E85D04] selection:text-white">
+      <body className="min-h-screen bg-[#F2F5F8] text-[#0D1B2A] antialiased selection:bg-[#1D5BFF] selection:text-white">
         {children}
       </body>
     </html>

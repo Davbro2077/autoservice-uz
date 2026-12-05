@@ -2,7 +2,7 @@
 
 import { useMemo } from "react";
 import { motion } from "motion/react";
-import { ArrowDownRight, Calculator, Car, Clock, CheckCircle2 } from "lucide-react";
+import { Calculator, Car, Clock, CheckCircle2 } from "lucide-react";
 import type { ServiceItem } from "@/lib/types";
 import { formatUzs } from "@/lib/format";
 
@@ -16,19 +16,19 @@ export interface CarTier {
 export const CAR_TIERS: CarTier[] = [
   {
     id: "compact",
-    label: "Седан / Компакт",
+    label: "Седан и компакт",
     examples: "Cobalt, Gentra, Lacetti, Nexia 3, Onix",
     multiplier: 1.0,
   },
   {
     id: "crossover",
-    label: "Кроссовер / Гибрид",
+    label: "Кроссовер и гибрид",
     examples: "Tracker, Kia K5, Sonata, BYD Song Plus",
     multiplier: 1.15,
   },
   {
     id: "suv",
-    label: "Бизнес / Внедорожник",
+    label: "Бизнес и внедорожник",
     examples: "Malibu 2, Captiva, Camry, Prado, Lixiang",
     multiplier: 1.3,
   },
@@ -72,20 +72,17 @@ export function CalculatorSection({
   return (
     <section
       id="calculator"
-      className="border-b border-white/10 bg-[#0E1012] py-16 text-white sm:py-20"
+      className="border-b border-white/10 bg-[#0F2537] py-16 text-[#F3F7FB] sm:py-20"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#E85D04]">
-              ИНТЕРАКТИВНАЯ СМЕТА
-            </p>
-            <h2 className="mt-2 font-display text-3xl font-bold tracking-tight sm:text-4xl">
+            <h2 className="font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
               Калькулятор стоимости ТО и ремонта
             </h2>
-            <p className="mt-2 text-sm text-[#9BA3AC] sm:text-base">
-              Выберите класс автомобиля и нужные работы — получите точный
-              ориентир в узбекских сумах до приезда в бокс.
+            <p className="mt-2 text-sm text-[#9FB3C8] sm:text-base">
+              Выберите класс автомобиля и состав работ, чтобы получить точную
+              сумму до приезда в сервис.
             </p>
 
             {/* Выбор класса авто */}
@@ -99,24 +96,32 @@ export function CalculatorSection({
                     onClick={() => onTierChange(item.id)}
                     className={`rounded-xl border p-3.5 text-left transition-colors ${
                       active
-                        ? "border-[#E85D04] bg-[#E85D04]/15"
-                        : "border-white/10 bg-[#16191D] hover:border-white/25"
+                        ? "border-[#5C92FF] bg-[#1D5BFF]"
+                        : "border-white/12 bg-[#17344D] hover:border-white/30"
                     }`}
                   >
                     <div className="flex items-center justify-between">
                       <Car
                         className={`h-4 w-4 ${
-                          active ? "text-[#E85D04]" : "text-[#8E959E]"
+                          active ? "text-white" : "text-[#7CA8FF]"
                         }`}
                       />
-                      <span className="font-mono text-[11px] text-[#8E959E]">
+                      <span
+                        className={`font-mono text-[11px] ${
+                          active ? "text-white/90" : "text-[#9FB3C8]"
+                        }`}
+                      >
                         ×{item.multiplier.toFixed(2)}
                       </span>
                     </div>
                     <div className="mt-2 text-sm font-semibold text-white">
                       {item.label}
                     </div>
-                    <div className="mt-1 text-[11px] leading-snug text-[#9BA3AC]">
+                    <div
+                      className={`mt-1 text-[11px] leading-snug ${
+                        active ? "text-white/85" : "text-[#9FB3C8]"
+                      }`}
+                    >
                       {item.examples}
                     </div>
                   </button>
@@ -124,7 +129,7 @@ export function CalculatorSection({
               })}
             </div>
 
-            {/* Быстрый чек-лист популярных работ */}
+            {/* Чек-лист работ */}
             <div className="mt-6 grid gap-2.5 sm:grid-cols-2">
               {services.slice(0, 8).map((service) => {
                 const checked = selectedServiceIds.includes(service.id);
@@ -135,21 +140,21 @@ export function CalculatorSection({
                     onClick={() => onToggleService(service.id)}
                     className={`flex items-start justify-between gap-3 rounded-xl border px-4 py-3 text-left transition-colors ${
                       checked
-                        ? "border-[#2B9348] bg-[#2B9348]/12 text-white"
-                        : "border-white/10 bg-[#16191D] text-[#C5CAD0] hover:border-white/25"
+                        ? "border-[#34B384] bg-[#137A55]/25 text-white"
+                        : "border-white/12 bg-[#17344D] text-[#D8E5F2] hover:border-white/30"
                     }`}
                   >
                     <div className="flex items-start gap-2.5">
                       <CheckCircle2
                         className={`mt-0.5 h-4 w-4 shrink-0 ${
-                          checked ? "text-[#52B788]" : "text-[#5A616A]"
+                          checked ? "text-[#4AD29F]" : "text-[#6D869E]"
                         }`}
                       />
                       <span className="text-xs font-medium leading-snug sm:text-sm">
                         {service.title}
                       </span>
                     </div>
-                    <span className="shrink-0 font-mono text-xs text-[#E85D04] tabular-nums">
+                    <span className="shrink-0 font-mono text-xs text-[#9CC0FF] tabular-nums">
                       {formatUzs(service.priceUzs)}
                     </span>
                   </button>
@@ -162,30 +167,30 @@ export function CalculatorSection({
           <div className="lg:col-span-5">
             <motion.div
               layout
-              className="sticky top-28 rounded-2xl border border-white/12 bg-[#16191D] p-6 shadow-2xl"
+              className="sticky top-28 rounded-2xl border border-white/15 bg-[#17344D] p-6 shadow-xl"
             >
               <div className="flex items-center justify-between border-b border-white/10 pb-4">
                 <div className="flex items-center gap-2.5">
-                  <Calculator className="h-5 w-5 text-[#E85D04]" />
-                  <span className="font-display text-lg font-bold">
+                  <Calculator className="h-5 w-5 text-[#7CA8FF]" />
+                  <span className="font-display text-lg font-bold text-white">
                     Предварительный расчёт
                   </span>
                 </div>
-                <span className="rounded-md bg-white/8 px-2 py-1 font-mono text-[11px] text-[#C5CAD0]">
+                <span className="rounded-md bg-white/10 px-2 py-1 text-xs text-[#D8E5F2]">
                   {tier.label}
                 </span>
               </div>
 
               <div className="mt-4 max-h-56 space-y-2.5 overflow-y-auto pr-1">
                 {selectedServices.length === 0 ? (
-                  <p className="py-6 text-center text-sm text-[#8E959E]">
-                    Отметьте хотя бы одну услугу слева или в прайс-листе выше
+                  <p className="py-6 text-center text-sm text-[#9FB3C8]">
+                    Выберите хотя бы одну услугу в списке слева
                   </p>
                 ) : (
                   selectedServices.map((s) => (
                     <div
                       key={s.id}
-                      className="flex items-center justify-between gap-2 text-xs text-[#D5D8DC]"
+                      className="flex items-center justify-between gap-2 text-xs text-[#E4EEF7]"
                     >
                       <span className="truncate">{s.title}</span>
                       <span className="shrink-0 font-mono tabular-nums text-white">
@@ -200,9 +205,9 @@ export function CalculatorSection({
               </div>
 
               <div className="mt-6 border-t border-white/10 pt-5">
-                <div className="flex items-center justify-between text-xs text-[#9BA3AC]">
+                <div className="flex items-center justify-between text-xs text-[#9FB3C8]">
                   <span className="inline-flex items-center gap-1.5">
-                    <Clock className="h-3.5 w-3.5 text-[#E85D04]" />
+                    <Clock className="h-3.5 w-3.5 text-[#7CA8FF]" />
                     Ориентировочное время
                   </span>
                   <span className="font-mono text-white tabular-nums">
@@ -211,14 +216,14 @@ export function CalculatorSection({
                 </div>
 
                 <div className="mt-3 flex items-baseline justify-between">
-                  <span className="text-sm text-[#C5CAD0]">Итого к оплате</span>
+                  <span className="text-sm text-[#CFE0F0]">Итого к оплате</span>
                   <motion.span
                     key={totalUzs}
                     initial={{ opacity: 0.4, y: 4 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.2 }}
                     data-testid="calculator-total"
-                    className="font-display text-3xl font-bold text-[#E85D04] tabular-nums"
+                    className="font-display text-3xl font-bold text-white tabular-nums"
                   >
                     {formatUzs(totalUzs)}
                   </motion.span>
@@ -228,10 +233,9 @@ export function CalculatorSection({
                   type="button"
                   onClick={onApplyToBooking}
                   disabled={selectedServices.length === 0}
-                  className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-[#E85D04] px-5 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#F46B15] disabled:cursor-not-allowed disabled:opacity-45"
+                  className="mt-5 flex w-full items-center justify-center rounded-xl bg-[#1D5BFF] px-5 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#1446CC] disabled:cursor-not-allowed disabled:opacity-45"
                 >
-                  <span>Перенести расчёт в заявку</span>
-                  <ArrowDownRight className="h-4 w-4" />
+                  Перенести расчёт в заявку
                 </button>
               </div>
             </motion.div>
