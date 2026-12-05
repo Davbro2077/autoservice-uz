@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { postTelegramApi } from "@/lib/telegram";
 
 interface TelegramUpdate {
   message?: {
@@ -27,23 +28,19 @@ export async function POST(request: Request) {
 
   if (text.startsWith("/start") || text.startsWith("/app")) {
     const firstName = update?.message?.from?.first_name || "водитель";
-    await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        chat_id: chatId,
-        text: `Здравствуйте, ${firstName}! Откройте Mini App автосервиса APEX GARAGE, чтобы посмотреть цены в сумах, задать вопрос AI-мастеру или записаться в бокс.`,
-        reply_markup: {
-          inline_keyboard: [
-            [
-              {
-                text: "Открыть автосервис APEX GARAGE",
-                web_app: { url: `${appUrl}/tg` },
-              },
-            ],
+    await postTelegramApi(token, "sendMessage", {
+      chat_id: chatId,
+      text: `Здравствуйте, ${firstName}! Откройте Mini App автосервиса APEX GARAGE, чтобы посмотреть цены в сумах, задать вопрос AI-мастеру или записаться в бокс.`,
+      reply_markup: {
+        inline_keyboard: [
+          [
+            {
+              text: "Открыть автосервис APEX GARAGE",
+              web_app: { url: `${appUrl}/tg` },
+            },
           ],
-        },
-      }),
+        ],
+      },
     }).catch((err) => {
       console.error("Telegram webhook reply error:", err);
     });
